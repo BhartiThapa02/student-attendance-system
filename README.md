@@ -116,33 +116,21 @@ python manage.py runserver
 ![Dashboard](screenshots/dashboard.png)
 *Dashboard showing real-time attendance statistics and currently present students*
 
-**Width:** 1200px
-
 ### Student Management
-![Student List](screenshots/student_list.png)
+![Student List](screenshots/students_list.png)
 *Student management page with search and filter options*
-
-**Width:** 1200px
 
 ### Check In/Out
 ![Check In/Out](screenshots/check_in_out.png)
 *Quick attendance marking interface*
 
-**Width:** 800px
-
 ### Reports
 ![Reports](screenshots/reports.png)
 *Attendance reports with date range filtering*
 
-**Width:** 1200px
-
 ### Admin Panel
 ![Admin Panel](screenshots/admin_panel.png)
 *Django admin interface with custom styling*
-
-**Width:** 1400px
-
-> **Note:** To add screenshots, place them in a `screenshots/` folder in the project root and reference them as shown above.
 
 ## 📱 Features Breakdown
 
@@ -247,17 +235,6 @@ Use a different port:
 ```bash
 python manage.py runserver 8001
 ```
-
-## 🌟 Future Enhancements
-
-- 📧 Email notifications to parents
-- 📊 Advanced analytics and charts
-- 📱 Mobile app integration
-- 🔔 SMS alerts for late arrival
-- 📷 QR code scanning for attendance
-- 📅 Leave management system
-- 📈 Monthly attendance reports
-- 👨‍👩‍👧‍👦 Parent portal access
 
 ## 📱 Responsive Design
 
