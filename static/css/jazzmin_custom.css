@@ -1,0 +1,781 @@
+/* Custom CSS for Jazzmin Admin Panel - Purple Gradient Background */
+html, body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    min-height: 100vh !important;
+}
+
+body.login-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Main wrapper background */
+.wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Content wrapper styling */
+.content-wrapper {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Header styling */
+.main-header {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    margin: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar styling */
+.main-sidebar {
+    background: rgba(102, 126, 234, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+
+/* Sidebar menu items */
+.main-sidebar .nav-sidebar .nav-item {
+    width: 100%;
+}
+
+.main-sidebar .nav-sidebar .nav-link {
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+}
+
+/* Login page styling */
+.login-box, .login-logo {
+    background: transparent !important;
+}
+
+.login-box-body {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design for Admin Panel */
+
+/* Tablet and smaller screens (1024px and below) */
+@media (max-width: 1024px) {
+    .content-wrapper {
+        margin: 15px;
+        padding: 20px;
+        border-radius: 15px;
+    }
+    
+    .main-header {
+        margin: 15px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+    }
+    
+    /* Sidebar adjustments for tablet */
+    .main-sidebar {
+        width: 250px !important;
+    }
+    
+    .main-sidebar .nav-sidebar .nav-link {
+        padding: 10px 15px !important;
+        font-size: 13px !important;
+    }
+    
+    /* Adjust table layouts */
+    .content-wrapper table {
+        font-size: 14px;
+    }
+    
+    .content-wrapper th,
+    .content-wrapper td {
+        padding: 8px 6px;
+    }
+}
+
+/* Mobile devices (768px and below) */
+@media (max-width: 768px) {
+    html, body {
+        padding: 10px !important;
+    }
+    
+    .content-wrapper {
+        margin: 10px;
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    .main-header {
+        margin: 10px;
+        margin-bottom: 15px;
+        padding: 10px 15px !important;
+        border-radius: 10px;
+    }
+    
+    /* Stack header elements vertically */
+    .main-header .navbar-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    /* Search box placeholder styling - will be changed via JavaScript */
+    .main-header form[role="search"] input,
+    .main-header .navbar-search input,
+    .content-wrapper form[action*="search"] input,
+    #changelist-search input {
+        font-size: 16px !important;
+    }
+    
+    /* Breadcrumbs - side by side below Dashboard text - AGGRESSIVE SELECTORS */
+    .content-wrapper .breadcrumb,
+    .content-wrapper ol.breadcrumb,
+    .content-wrapper nav[aria-label="breadcrumb"],
+    .content-wrapper .breadcrumbs,
+    .content-wrapper ul.breadcrumb,
+    #content .breadcrumb,
+    #content ol.breadcrumb,
+    #content nav[aria-label="breadcrumb"],
+    #content .breadcrumbs,
+    body .breadcrumb,
+    body ol.breadcrumb,
+    body ul.breadcrumb,
+    body nav[aria-label="breadcrumb"],
+    .content-wrapper nav,
+    #content nav {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin-top: 10px !important;
+        margin-bottom: 15px !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+    
+    .content-wrapper .breadcrumb li,
+    .content-wrapper .breadcrumb-item,
+    .content-wrapper ol.breadcrumb li,
+    .content-wrapper ul.breadcrumb li,
+    #content .breadcrumb li,
+    #content .breadcrumb-item,
+    #content ol.breadcrumb li,
+    body .breadcrumb li,
+    body .breadcrumb-item,
+    body ol.breadcrumb li,
+    body ul.breadcrumb li,
+    nav[aria-label="breadcrumb"] li,
+    nav[aria-label="breadcrumb"] .breadcrumb-item {
+        display: inline-block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+    
+    .content-wrapper .breadcrumb li:not(:last-child)::after,
+    .content-wrapper .breadcrumb-item:not(:last-child)::after,
+    .content-wrapper ol.breadcrumb li:not(:last-child)::after,
+    .content-wrapper ul.breadcrumb li:not(:last-child)::after,
+    #content .breadcrumb li:not(:last-child)::after,
+    #content .breadcrumb-item:not(:last-child)::after,
+    body .breadcrumb li:not(:last-child)::after,
+    body .breadcrumb-item:not(:last-child)::after,
+    body ol.breadcrumb li:not(:last-child)::after,
+    body ul.breadcrumb li:not(:last-child)::after {
+        content: " > " !important;
+        margin: 0 8px !important;
+        color: #666 !important;
+        font-weight: normal !important;
+    }
+    
+    /* Remove separator before last item (Dashboard) on mobile - AGGRESSIVE */
+    .content-wrapper .breadcrumb li:last-child::before,
+    .content-wrapper .breadcrumb-item:last-child::before,
+    .content-wrapper ol.breadcrumb li:last-child::before,
+    .content-wrapper ul.breadcrumb li:last-child::before,
+    #content .breadcrumb li:last-child::before,
+    #content .breadcrumb-item:last-child::before,
+    body .breadcrumb li:last-child::before,
+    body .breadcrumb-item:last-child::before,
+    body ol.breadcrumb li:last-child::before,
+    body ul.breadcrumb li:last-child::before,
+    nav[aria-label="breadcrumb"] li:last-child::before,
+    nav[aria-label="breadcrumb"] .breadcrumb-item:last-child::before,
+    .content-wrapper .breadcrumb > li:last-child::before,
+    .content-wrapper .breadcrumb > .breadcrumb-item:last-child::before {
+        content: "" !important;
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* Also remove any separators that might appear before Dashboard text */
+    .content-wrapper .breadcrumb li:last-child,
+    .content-wrapper .breadcrumb-item:last-child,
+    .content-wrapper ol.breadcrumb li:last-child,
+    .content-wrapper ul.breadcrumb li:last-child,
+    #content .breadcrumb li:last-child,
+    #content .breadcrumb-item:last-child,
+    body .breadcrumb li:last-child,
+    body .breadcrumb-item:last-child,
+    body ol.breadcrumb li:last-child,
+    body ul.breadcrumb li:last-child {
+        padding-left: 0 !important;
+        margin-left: 0 !important;
+    }
+    
+    /* Remove separator from second-to-last item (before Dashboard) - replace " > " with just space */
+    .content-wrapper .breadcrumb li:nth-last-child(2)::after,
+    .content-wrapper .breadcrumb-item:nth-last-child(2)::after,
+    .content-wrapper ol.breadcrumb li:nth-last-child(2)::after,
+    .content-wrapper ul.breadcrumb li:nth-last-child(2)::after,
+    #content .breadcrumb li:nth-last-child(2)::after,
+    #content .breadcrumb-item:nth-last-child(2)::after,
+    body .breadcrumb li:nth-last-child(2)::after,
+    body .breadcrumb-item:nth-last-child(2)::after,
+    body ol.breadcrumb li:nth-last-child(2)::after,
+    body ul.breadcrumb li:nth-last-child(2)::after,
+    nav[aria-label="breadcrumb"] li:nth-last-child(2)::after {
+        content: "" !important; /* Remove " > " completely */
+        display: none !important;
+        width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* Alternative: If breadcrumb uses text nodes or spans, hide them */
+    .content-wrapper .breadcrumb li:last-child > *::before,
+    .content-wrapper .breadcrumb-item:last-child > *::before {
+        content: "" !important;
+        display: none !important;
+    }
+    
+    /* Ensure Dashboard heading and breadcrumbs are properly spaced */
+    .content-wrapper h1 + .breadcrumb,
+    .content-wrapper h1 + ol.breadcrumb,
+    .content-wrapper h1 + nav[aria-label="breadcrumb"],
+    .content-wrapper h1 + ul.breadcrumb,
+    #content h1 + .breadcrumb,
+    #content h1 + ol.breadcrumb,
+    #content h1 + nav[aria-label="breadcrumb"],
+    body h1 + .breadcrumb,
+    body h1 + ol.breadcrumb,
+    body h1 + nav[aria-label="breadcrumb"] {
+        margin-top: 10px !important;
+        margin-bottom: 15px !important;
+    }
+    
+    /* Make sure breadcrumb links are styled properly */
+    .content-wrapper .breadcrumb a,
+    .content-wrapper .breadcrumb-item a,
+    #content .breadcrumb a,
+    #content .breadcrumb-item a,
+    body .breadcrumb a,
+    body .breadcrumb-item a {
+        color: #667eea !important;
+        text-decoration: none !important;
+    }
+    
+    .content-wrapper .breadcrumb a:hover,
+    .content-wrapper .breadcrumb-item a:hover,
+    #content .breadcrumb a:hover,
+    #content .breadcrumb-item a:hover,
+    body .breadcrumb a:hover,
+    body .breadcrumb-item a:hover {
+        text-decoration: underline !important;
+    }
+    
+    /* Sidebar mobile behavior */
+    .main-sidebar {
+        position: fixed !important;
+        left: -250px !important;
+        z-index: 1000 !important;
+        transition: left 0.3s ease !important;
+        height: 100vh !important;
+        overflow-y: auto !important;
+    }
+    
+    .sidebar-open .main-sidebar {
+        left: 0 !important;
+    }
+    
+    /* Overlay for mobile sidebar */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+    
+    .sidebar-open .sidebar-overlay {
+        display: block;
+    }
+    
+    /* Adjust content when sidebar is open */
+    .sidebar-open .content-wrapper {
+        margin-left: 0 !important;
+    }
+    
+    /* Sidebar toggle button */
+    .main-header .navbar-toggler {
+        display: block !important;
+        padding: 8px 12px !important;
+        font-size: 18px !important;
+        min-height: 44px !important;
+        min-width: 44px !important;
+    }
+    
+    /* Make tables scrollable */
+    .content-wrapper .table-responsive,
+    .content-wrapper table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Adjust form elements */
+    .content-wrapper input[type="text"],
+    .content-wrapper input[type="email"],
+    .content-wrapper input[type="password"],
+    .content-wrapper input[type="date"],
+    .content-wrapper input[type="number"],
+    .content-wrapper input[type="search"],
+    .content-wrapper select,
+    .content-wrapper textarea {
+        width: 100% !important;
+        font-size: 16px !important; /* Prevents zoom on iOS */
+        padding: 10px !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Search form specific fixes */
+    #changelist-search,
+    .content-wrapper #changelist-search,
+    .content-wrapper form[action*="search"] {
+        width: 100% !important;
+        margin-bottom: 15px !important;
+    }
+    
+    #changelist-search form,
+    .content-wrapper form[action*="search"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+    
+    #changelist-search input[type="text"],
+    #changelist-search input[type="search"],
+    .content-wrapper form[action*="search"] input[type="text"],
+    .content-wrapper form[action*="search"] input[type="search"] {
+        width: 100% !important;
+        flex: 1 !important;
+        margin: 0 !important;
+        padding: 12px !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Search button fixes - ensure text is fully visible */
+    #changelist-search input[type="submit"],
+    #changelist-search button[type="submit"],
+    .content-wrapper form[action*="search"] input[type="submit"],
+    .content-wrapper form[action*="search"] button[type="submit"],
+    .content-wrapper input[type="submit"][value*="Search"],
+    .content-wrapper button[type="submit"] {
+        width: 100% !important;
+        padding: 12px 20px !important;
+        font-size: 16px !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        min-height: 44px !important; /* Touch target size */
+        box-sizing: border-box !important;
+        margin: 0 !important;
+    }
+    
+    /* All buttons - ensure text visibility */
+    .content-wrapper .btn,
+    .content-wrapper input[type="submit"],
+    .content-wrapper input[type="button"],
+    .content-wrapper button {
+        width: 100% !important;
+        margin-bottom: 10px !important;
+        padding: 12px 20px !important;
+        font-size: 16px !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        min-height: 44px !important; /* Touch target size */
+        box-sizing: border-box !important;
+    }
+    
+    /* Action buttons in forms */
+    .content-wrapper .submit-row input,
+    .content-wrapper .submit-row button,
+    .content-wrapper input.default,
+    .content-wrapper button.default {
+        width: 100% !important;
+        margin: 5px 0 !important;
+        padding: 12px 20px !important;
+        font-size: 16px !important;
+        white-space: normal !important;
+    }
+    
+    /* Stack form fields */
+    .content-wrapper .form-group,
+    .content-wrapper .form-row {
+        margin-bottom: 15px !important;
+        width: 100% !important;
+    }
+    
+    /* Filter sidebar adjustments */
+    .content-wrapper .changelist-filters {
+        width: 100% !important;
+        margin-top: 15px !important;
+        position: static !important;
+    }
+    
+    /* Adjust pagination */
+    .content-wrapper .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 15px 0 !important;
+    }
+    
+    .content-wrapper .pagination li {
+        margin: 5px;
+    }
+    
+    .content-wrapper .pagination a,
+    .content-wrapper .pagination span {
+        padding: 8px 12px !important;
+        font-size: 14px !important;
+        min-height: 40px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    
+    /* Login page adjustments */
+    .login-box {
+        width: 90% !important;
+        max-width: 400px !important;
+    }
+    
+    .login-box-body {
+        padding: 20px !important;
+    }
+    
+    /* Object tools (Add buttons) */
+    .content-wrapper .object-tools {
+        margin-bottom: 15px !important;
+        float: none !important;
+        width: 100% !important;
+    }
+    
+    .content-wrapper .object-tools li {
+        display: block !important;
+        margin-bottom: 10px !important;
+        width: 100% !important;
+    }
+    
+    .content-wrapper .object-tools a {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 12px 20px !important;
+        font-size: 16px !important;
+        white-space: normal !important;
+        min-height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* Small mobile devices (480px and below) */
+@media (max-width: 480px) {
+    html, body {
+        padding: 5px !important;
+    }
+    
+    .content-wrapper {
+        margin: 5px;
+        padding: 12px;
+        border-radius: 10px;
+    }
+    
+    .main-header {
+        margin: 5px;
+        margin-bottom: 10px;
+        padding: 8px 12px !important;
+        border-radius: 8px;
+    }
+    
+    /* Smaller text on very small screens */
+    .content-wrapper h1 {
+        font-size: 20px !important;
+    }
+    
+    .content-wrapper h2 {
+        font-size: 18px !important;
+    }
+    
+    .content-wrapper h3 {
+        font-size: 16px !important;
+    }
+    
+    /* Compact table cells */
+    .content-wrapper th,
+    .content-wrapper td {
+        padding: 6px 4px;
+        font-size: 12px;
+    }
+    
+    /* Search form - even more compact */
+    #changelist-search input[type="text"],
+    #changelist-search input[type="search"],
+    .content-wrapper form[action*="search"] input[type="text"],
+    .content-wrapper form[action*="search"] input[type="search"] {
+        padding: 10px !important;
+        font-size: 16px !important;
+    }
+    
+    /* Search buttons - ensure full text visibility */
+    #changelist-search input[type="submit"],
+    #changelist-search button[type="submit"],
+    .content-wrapper form[action*="search"] input[type="submit"],
+    .content-wrapper form[action*="search"] button[type="submit"],
+    .content-wrapper input[type="submit"][value*="Search"],
+    .content-wrapper button[type="submit"] {
+        padding: 10px 15px !important;
+        font-size: 15px !important;
+        min-height: 44px !important;
+    }
+    
+    /* All buttons - compact but readable */
+    .content-wrapper .btn,
+    .content-wrapper input[type="submit"],
+    .content-wrapper input[type="button"],
+    .content-wrapper button {
+        padding: 10px 15px !important;
+        font-size: 15px !important;
+        min-height: 44px !important;
+    }
+    
+    /* Stack action buttons */
+    .content-wrapper .object-tools {
+        margin-bottom: 15px !important;
+        width: 100% !important;
+    }
+    
+    .content-wrapper .object-tools li {
+        display: block !important;
+        margin-bottom: 10px !important;
+        width: 100% !important;
+    }
+    
+    .content-wrapper .object-tools a {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 10px 15px !important;
+        font-size: 15px !important;
+        min-height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    
+    /* Compact filters */
+    .content-wrapper .changelist-filters {
+        width: 100% !important;
+        margin-top: 15px !important;
+    }
+    
+    /* Form elements - smaller padding but still readable */
+    .content-wrapper input[type="text"],
+    .content-wrapper input[type="email"],
+    .content-wrapper input[type="password"],
+    .content-wrapper input[type="date"],
+    .content-wrapper input[type="number"],
+    .content-wrapper input[type="search"],
+    .content-wrapper select,
+    .content-wrapper textarea {
+        padding: 10px !important;
+        font-size: 16px !important;
+    }
+    
+    /* Login page for small screens */
+    .login-box {
+        width: 95% !important;
+        padding: 15px !important;
+    }
+    
+    .login-box-body {
+        padding: 15px !important;
+    }
+    
+    .login-box-body input {
+        font-size: 16px !important;
+        padding: 12px !important;
+    }
+    
+    .login-box-body button,
+    .login-box-body input[type="submit"] {
+        width: 100% !important;
+        padding: 12px !important;
+        font-size: 16px !important;
+        min-height: 44px !important;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+    .content-wrapper {
+        padding: 15px;
+    }
+    
+    .main-header {
+        padding: 8px 15px !important;
+    }
+    
+    /* Search forms in landscape */
+    #changelist-search form,
+    .content-wrapper form[action*="search"] {
+        flex-direction: row !important;
+        gap: 10px !important;
+    }
+    
+    #changelist-search input[type="text"],
+    #changelist-search input[type="search"],
+    .content-wrapper form[action*="search"] input[type="text"],
+    .content-wrapper form[action*="search"] input[type="search"] {
+        flex: 1 !important;
+    }
+    
+    #changelist-search input[type="submit"],
+    #changelist-search button[type="submit"],
+    .content-wrapper form[action*="search"] input[type="submit"],
+    .content-wrapper form[action*="search"] button[type="submit"] {
+        width: auto !important;
+        min-width: 120px !important;
+        flex-shrink: 0 !important;
+    }
+}
+
+/* Additional fixes for search and filter elements */
+@media (max-width: 1024px) {
+    /* Search bar in header */
+    .main-header .navbar-search,
+    .main-header form[role="search"] {
+        width: 100% !important;
+        margin: 10px 0 !important;
+    }
+    
+    .main-header .navbar-search input,
+    .main-header form[role="search"] input {
+        width: 100% !important;
+        padding: 10px !important;
+        font-size: 16px !important;
+    }
+    
+    .main-header .navbar-search button,
+    .main-header form[role="search"] button {
+        padding: 10px 15px !important;
+        font-size: 16px !important;
+        min-height: 44px !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* Additional mobile improvements */
+@media (max-width: 768px) {
+    /* Form rows - stack on mobile */
+    .content-wrapper .form-row {
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0 !important;
+    }
+    
+    .content-wrapper .form-row > div {
+        width: 100% !important;
+        margin-bottom: 15px !important;
+    }
+    
+    /* Inline forms - stack vertically */
+    .content-wrapper .inline-group {
+        width: 100% !important;
+        overflow-x: auto !important;
+    }
+    
+    /* Fieldset styling */
+    .content-wrapper fieldset {
+        margin-bottom: 20px !important;
+        padding: 15px !important;
+    }
+    
+    .content-wrapper fieldset .form-row {
+        margin-bottom: 15px !important;
+    }
+    
+    /* Help text */
+    .content-wrapper .help,
+    .content-wrapper .help-block {
+        font-size: 13px !important;
+        margin-top: 5px !important;
+    }
+    
+    /* Error messages */
+    .content-wrapper .errorlist {
+        font-size: 13px !important;
+        padding: 10px !important;
+        margin-bottom: 15px !important;
+    }
+    
+    /* Success messages */
+    .content-wrapper .success,
+    .content-wrapper .alert-success {
+        padding: 12px !important;
+        font-size: 14px !important;
+        margin-bottom: 15px !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .main-sidebar,
+    .main-header,
+    .content-wrapper .object-tools,
+    .content-wrapper .changelist-filters {
+        display: none !important;
+    }
+    
+    .content-wrapper {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        background: white !important;
+    }
+    
+    html, body {
+        background: white !important;
+    }
+}
+

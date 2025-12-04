@@ -1,0 +1,358 @@
+{% extends 'attendance/base.html' %}
+
+{% block title %}Dashboard - Student Attendance System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .stat-card h3 {
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0.9;
+        margin-bottom: 10px;
+    }
+    
+    .stat-card .value {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    
+    .stat-card {
+        position: relative;
+    }
+    
+    .stat-card .icon {
+        font-size: 40px;
+        opacity: 0.3;
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    @media (max-width: 768px) {
+        .stat-card .icon {
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .stat-card .icon {
+            right: 12px;
+            font-size: 30px;
+        }
+    }
+    
+    .section {
+        margin-bottom: 30px;
+    }
+    
+    .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+    
+    thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    th, td {
+        padding: 15px;
+        text-align: left;
+    }
+    
+    th {
+        font-weight: 600;
+    }
+    
+    tbody tr {
+        border-bottom: 1px solid #eee;
+        transition: background 0.2s ease;
+    }
+    
+    tbody tr:hover {
+        background: #f8f9fa;
+    }
+    
+    .badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+    
+    .badge-present {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .badge-absent {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+    }
+    
+    .empty-state i {
+        font-size: 48px;
+        margin-bottom: 15px;
+        opacity: 0.3;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .stats-grid {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-card .value {
+            font-size: 28px;
+        }
+        
+        .stat-card .icon {
+            font-size: 32px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .stat-card {
+            padding: 20px;
+        }
+        
+        .stat-card .value {
+            font-size: 24px;
+        }
+        
+        .stat-card h3 {
+            font-size: 12px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+        }
+        
+        th, td {
+            padding: 10px 8px;
+            font-size: 14px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .stat-card {
+            padding: 15px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+        }
+        
+        th, td {
+            padding: 8px 5px;
+            font-size: 12px;
+        }
+        
+        table {
+            font-size: 12px;
+        }
+        
+        .badge {
+            font-size: 10px;
+            padding: 3px 8px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 30px; color: #333;">
+     Dashboard
+</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="icon"><i class="fas fa-users"></i></div>
+        <h3>Total Students</h3>
+        <div class="value">{{ total_students }}</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="icon"><i class="fas fa-sign-in-alt"></i></div>
+        <h3>Today's Check-ins</h3>
+        <div class="value">{{ today_check_ins }}</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="icon"><i class="fas fa-sign-out-alt"></i></div>
+        <h3>Today's Check-outs</h3>
+        <div class="value">{{ today_check_outs }}</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="icon"><i class="fas fa-check-circle"></i></div>
+        <h3>Present Today</h3>
+        <div class="value">{{ present_today }}</div>
+    </div>
+    
+    <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <div class="icon"><i class="fas fa-user-times"></i></div>
+        <h3>Absent Today</h3>
+        <div class="value">{{ absent_today }}</div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <i class="fas fa-user-clock"></i> Currently Present
+    </div>
+    <div class="table-container">
+        {% if currently_present %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Grade</th>
+                    <th>Section</th>
+                    <th>Check-in Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attendance in currently_present %}
+                <tr>
+                    <td>{{ attendance.student.roll_number }}</td>
+                    <td>{{ attendance.student.name }}</td>
+                    <td>{{ attendance.student.grade }}</td>
+                    <td>{{ attendance.student.section }}</td>
+                    <td>{{ attendance.check_in_time|date:"g:i A" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-slash"></i>
+            <p>No students currently present</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <i class="fas fa-history"></i> Recent Activity
+    </div>
+    <div class="table-container">
+        {% if recent_activities %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in recent_activities %}
+                <tr>
+                    <td>{{ activity.student.roll_number }}</td>
+                    <td>{{ activity.student.name }}</td>
+                    <td>{{ activity.date }}</td>
+                    <td>{{ activity.check_in_time|date:"g:i A" }}</td>
+                    <td>{% if activity.check_out_time %}{{ activity.check_out_time|date:"g:i A" }}{% else %}-{% endif %}</td>
+                    <td>
+                        {% if activity.status == 'present' %}
+                        <span class="badge badge-present">Present</span>
+                        {% elif activity.status == 'absent' %}
+                        <span class="badge badge-absent">Absent</span>
+                        {% else %}
+                        <span class="badge badge-present">{{ activity.status|title }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>No recent activity</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,87 @@
+{% extends "admin/change_list.html" %}
+{% load i18n admin_urls static admin_list %}
+
+{% block result_list %}
+    {{ block.super }}
+{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <style>
+        .field-check_in_time, .field-check_out_time {
+            white-space: nowrap;
+        }
+        
+        .field-check_in_time a, .field-check_out_time a {
+            font-weight: 500;
+        }
+        
+        /* Ensure proper time formatting */
+        .field-check_in_time::after, .field-check_out_time::after {
+            content: '';
+        }
+        
+        /* Fix layout for change list */
+        #content h1 {
+            float: left;
+            margin-right: 20px;
+            margin-bottom: 20px;
+            clear: none;
+            width: auto;
+        }
+        
+        .object-tools {
+            float: right;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        
+        #changelist {
+            clear: both;
+            margin-top: 20px;
+        }
+        
+        #changelist-filter {
+            margin-top: 0;
+        }
+        
+        #changelist-form {
+            clear: both;
+        }
+        
+        /* Fix actions alignment - inline with no gaps */
+        .actions {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0 !important;
+            margin-top: 15px !important;
+            margin-bottom: 15px !important;
+        }
+        
+        .actions label {
+            margin: 0 !important;
+            margin-right: 8px !important;
+            white-space: nowrap;
+        }
+        
+        .actions select {
+            margin: 0 !important;
+            margin-right: 8px !important;
+        }
+        
+        .actions input[type="submit"] {
+            margin: 0 !important;
+            vertical-align: middle !important;
+        }
+        
+        /* Remove spacing between action elements */
+        .actions > * {
+            margin-left: 0 !important;
+        }
+        
+        .actions > *:not(:first-child):not(label) {
+            margin-left: 8px !important;
+        }
+    </style>
+{% endblock %}
+
